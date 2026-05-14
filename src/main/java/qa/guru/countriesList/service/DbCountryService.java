@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 import qa.guru.countriesList.data.CountryRepository;
+import qa.guru.countriesList.data.entity.CountryEntity;
 import qa.guru.countriesList.domain.Country;
 
 import java.util.List;
@@ -30,10 +31,10 @@ public class DbCountryService implements CountryService {
 
     @Override
     public Optional<Country> updateCountry(String country, String code) {
-        CountryRepository.CountryEntity countryEntity = countryRepository.findByCode(code)
+        CountryEntity countryEntity = countryRepository.findByCode(code)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Country not found"));
         countryEntity.setName(country);
-        CountryRepository.CountryEntity updatedCountry = countryRepository.save(countryEntity);
+        CountryEntity updatedCountry = countryRepository.save(countryEntity);
         return Optional.of(new Country(updatedCountry.getName(), updatedCountry.getCode()));
     }
 
@@ -42,7 +43,7 @@ public class DbCountryService implements CountryService {
         if (countryRepository.existsByCode(country.code())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Country already exists");
         }
-        CountryRepository.CountryEntity countryEntity = new CountryRepository.CountryEntity();
+        CountryEntity countryEntity = new CountryEntity();
         countryEntity.setName(country.name());
         countryEntity.setCode(country.code());
         countryRepository.save(countryEntity);
