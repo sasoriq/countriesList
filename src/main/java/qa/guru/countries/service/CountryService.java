@@ -5,7 +5,6 @@ import qa.guru.countries.domain.CreateCountryRequest;
 import qa.guru.countries.domain.UpdateCountryRequest;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface CountryService {
 
