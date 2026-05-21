@@ -1,4 +1,4 @@
-package qa.guru.countriesList.data.entity;
+package qa.guru.countries.data.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -22,7 +22,7 @@ public class CountryEntity implements Serializable {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true, length = 3)
     private String code;
 
     @Override

@@ -1,4 +1,4 @@
-package qa.guru.countriesList;
+package qa.guru.countries;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

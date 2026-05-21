@@ -1,8 +1,3 @@
-TRUNCATE TABLE countries;
-
-ALTER TABLE countries RENAME COLUMN "value" TO code;
-ALTER TABLE countries ALTER COLUMN code TYPE varchar(3);
-
 INSERT INTO countries(code, name) VALUES ('FJ', 'Fiji');
 INSERT INTO countries(code, name) VALUES ('TZ', 'Tanzania');
 INSERT INTO countries(code, name) VALUES ('EH', 'Western Sahara');
